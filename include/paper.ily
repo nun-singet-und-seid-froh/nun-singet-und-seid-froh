@@ -69,7 +69,7 @@
 
   %system-separator-markup = \slashSeparator
   #(define fonts
-     (make-pango-font-tree "EBGaramond"
+     (make-pango-font-tree "EBGaramond12"
        "Nimbus Sans"
        "Luxi Mono"
        (/ staff-height pt 20)))
