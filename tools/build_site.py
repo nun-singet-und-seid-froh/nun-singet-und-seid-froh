@@ -376,11 +376,17 @@ def escape_text(value: str) -> str:
     return html.escape(value, quote=False)
 
 
-def href(piece: Piece, filename: str) -> str:
+def published_href(piece: Piece, filename: str) -> str:
     return escape_text(f"{piece.folder}/{filename}")
 
 
-def notes_cell(piece: Piece) -> str:
+def local_href(piece: Piece, filename: str, index_dir: Path) -> str:
+    target = (piece.directory / filename).resolve()
+    relative = Path(os.path.relpath(target, index_dir.resolve()))
+    return escape_text(relative.as_posix())
+
+
+def notes_cell(piece: Piece, href) -> str:
     if piece.commentary:
         return (
             "\n".join(
@@ -394,10 +400,10 @@ def notes_cell(piece: Piece) -> str:
     return f'<a href="{href(piece, piece.stem + ".pdf")}">PDF</a>'
 
 
-def render_index(pieces: list[Piece]) -> str:
+def render_index(pieces: list[Piece], href=published_href) -> str:
     rows = []
     for piece in pieces:
-        notes = notes_cell(piece)
+        notes = notes_cell(piece, href)
         if piece.commentary:
             notes_html = f"                            <td>\n{notes}\n                            </td>"
         else:
@@ -455,10 +461,37 @@ def render_index(pieces: list[Piece]) -> str:
 """
 
 
-def write_index(pieces: list[Piece], output_dir: Path) -> None:
+def write_index(pieces: list[Piece], output_dir: Path, href=published_href) -> None:
     index_path = output_dir / "index.html"
-    index_path.write_text(render_index(pieces), encoding="utf-8")
+    index_path.write_text(render_index(pieces, href=href), encoding="utf-8")
     index_path.chmod(0o644)
+
+
+def warn_missing_local_files(pieces: list[Piece]) -> None:
+    for piece in pieces:
+        missing = [
+            name
+            for name in expected_files(piece)
+            if not (piece.directory / name).is_file()
+        ]
+        if missing:
+            print(
+                f"Missing local files for {piece.stem}: {', '.join(missing)}",
+                file=sys.stderr,
+                flush=True,
+            )
+
+
+def build_local_index(output_dir: Path) -> None:
+    pieces = discover_pieces(repo_root() / "scores")
+    output_dir.mkdir(parents=True, exist_ok=True)
+    warn_missing_local_files(pieces)
+    write_index(
+        pieces,
+        output_dir,
+        href=lambda piece, filename: local_href(piece, filename, output_dir),
+    )
+    print(f"Wrote local catalogue {output_dir / 'index.html'}", flush=True)
 
 
 def write_manifest(plan: DeployPlan, manifest_path: Path) -> None:
@@ -515,8 +548,7 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
         "--output",
-        default="site",
-        help="Directory that receives the staged website (default: site)",
+        help="Directory that receives the staged website (default: site), or the local catalogue (default: build)",
     )
     parser.add_argument(
         "--skip-compile",
@@ -537,16 +569,28 @@ def main() -> int:
         action="store_true",
         help="Write the deploy manifest without compiling or staging",
     )
+    parser.add_argument(
+        "--local",
+        action="store_true",
+        help="Write index.html with links to compiled files in the score directories",
+    )
     args = parser.parse_args()
 
-    output_dir = Path(args.output)
+    os.chdir(repo_root())
+    if args.local:
+        output_dir = Path(args.output) if args.output else repo_root() / "build"
+        if not output_dir.is_absolute():
+            output_dir = Path.cwd() / output_dir
+        build_local_index(output_dir)
+        return 0
+
+    output_dir = Path(args.output or "site")
     if not output_dir.is_absolute():
         output_dir = Path.cwd() / output_dir
     manifest_path = Path(args.manifest)
     if not manifest_path.is_absolute():
         manifest_path = Path.cwd() / manifest_path
 
-    os.chdir(repo_root())
     build_site(
         output_dir,
         skip_compile=args.skip_compile,

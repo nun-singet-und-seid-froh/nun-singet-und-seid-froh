@@ -64,4 +64,5 @@ mediawiki.txt
 
 # Staged website
 site/
+build/
 deploy-manifest.json
