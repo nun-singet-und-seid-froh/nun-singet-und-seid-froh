@@ -29,13 +29,13 @@ poetSurName             = "Hecker" % e.g. "Gerhardt"
 poetLifedata            = "1699-1743" % e.g. "1607-1676"
 textDate                = ""
 
-% if the lyrics are a translation 
+% if the lyrics are a translation
 translatorChristianName = "" % e.g. "Martin"
 translatorSurName       = "" % e.g. "Luther"
 translatorLifedata      = "" % e.g. "1483-1546"
 translationDate         = ""
 
-opus                    = "Der Evangelische Kirchenchor" 
+opus                    = "Der Evangelische Kirchenchor"
 noInOpus                = "4"
 titleInOpus             = ""
 
@@ -44,9 +44,9 @@ vers                    = "1.0.0" % write "0.0.0" for the first draft
 noInNsusf               = "12" % write "X" as long piece is not ready to be published
 
 % other meta-data, used for the MediaWiki-output
-epoque                  = "" 
-language                = "" 
-instrumentation         = "" % "SATB", "SSAATTBB", etc.
+epoque                  = "Spätromantik"
+language                = "deutsch"
+instrumentation         = "SATB" % "SATB", "SSAATTBB", etc.
 difficulty              = "" % "sehr leicht", "leicht", "mittelschwer", "schwer", "sehr schwer"
 form                    = "" % "Motette", "Strophenlied", "Durchkomponiertes Lied"
 root                    = ""

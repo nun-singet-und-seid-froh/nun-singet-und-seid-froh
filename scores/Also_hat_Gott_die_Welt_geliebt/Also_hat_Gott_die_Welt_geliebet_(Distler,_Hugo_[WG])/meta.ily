@@ -29,13 +29,13 @@ poetSurName             = "" % e.g. "Gerhardt"
 poetLifedata            = "" % e.g. "1607-1676"
 textDate                = ""
 
-% if the lyrics are a translation 
+% if the lyrics are a translation
 translatorChristianName = "" % e.g. "Martin"
 translatorSurName       = "" % e.g. "Luther"
 translatorLifedata      = "" % e.g. "1483-1546"
 translationDate         = ""
 
-opus                    = "Die Weihnachtsgeschichte (op. 10)" 
+opus                    = "Die Weihnachtsgeschichte (op. 10)"
 noInOpus                = ""
 titleInOpus             = "Beschluss"
 
@@ -44,9 +44,9 @@ vers                    = "1.0.1" % write "0.0.0" for the first draft
 noInNsusf               = "8" % write "X" as long piece is not ready to be published
 
 % other meta-data, used for the MediaWiki-output
-epoque                  = "" 
-language                = "" 
-instrumentation         = "" % "SATB", "SSAATTBB", etc.
+epoque                  = "Moderne"
+language                = "deutsch"
+instrumentation         = "SATB" % "SATB", "SSAATTBB", etc.
 difficulty              = "" % "sehr leicht", "leicht", "mittelschwer", "schwer", "sehr schwer"
 form                    = "" % "Motette", "Strophenlied", "Durchkomponiertes Lied"
 root                    = ""

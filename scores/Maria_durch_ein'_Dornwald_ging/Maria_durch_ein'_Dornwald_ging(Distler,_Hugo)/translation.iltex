@@ -1,5 +1,5 @@
 \setstackEOL{\cr}
-\def\word#1|#2|#3|#4+++{\mbox{\hspace{2pt}\Longstack{#1\cr\textit{\scriptsize{ #2}}\cr#3\cr\textit{#4}\cr}}\hspace{2pt}}
+\def\word#1|#2|#3|#4+++{\mbox{\hspace{2pt}\Longstack{#1\cr\textit{#2}\cr#3\cr\textit{#4}}}\hspace{2pt}}
  \word Maria                    |Nom. Sgl. \enquote{Maria}|maˈʁiːa                  |Mary                     +++
  \word durch          |\enquote{durch}|dʊʁç           |through        +++
  \word ein’                   |Akk. Sgl. \enquote{ein}|aɪ̯n                   |a                      +++
