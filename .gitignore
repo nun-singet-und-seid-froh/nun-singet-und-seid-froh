@@ -20,6 +20,9 @@ lilypond-book/
 # Commentaries
 translation.iltex
 
+# Python
+__pycache__/
+
 # Vim
 ## swap
 [._]*.s[a-w][a-z]
