@@ -1,0 +1,185 @@
+\documentclass[a4paper]{book}
+
+\usepackage[margin=1.5cm]{geometry}
+\setlength{\parindent}{0cm}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+
+\usepackage{polyglossia}
+  \setmainlanguage{german}
+
+\usepackage{fontspec}
+  \setmainfont{EB Garamond}
+
+\usepackage[german=guillemets]{csquotes}
+\usepackage[hidelinks]{hyperref}
+
+\usepackage{multicol}
+  \setlength{\columnsep}{1cm}
+
+\usepackage{graphicx}
+
+\newcounter{mysubsection}[section]
+\newcounter{mysubsubsection}[mysubsection]
+
+\usepackage{titlesec}
+  \titleformat{\section}{\LARGE\scshape\filcenter}{}{1em}{}
+  \titleformat{\subsection}{\Large\scshape\filcenter}{\stepcounter{mysubsection} \themysubsection
+}{1em}{}
+  \titleformat{\subsubsection}{\Large\filcenter}{\stepcounter{mysubsubsection}\themysubsection . \themysubsubsection}{1em}{}
+
+\pagenumbering{roman}
+
+\usepackage{zref-abspage,zref-lastpage}
+\makeatletter
+\newcommand*{\iffancylastpage}{%
+    \ifnum\zref@extractdefault{LastPage}{abspage}{-1}%
+        =\numexpr\value{abspage}+1\relax
+      \expandafter\@firstoftwo
+    \else
+      \expandafter\@secondoftwo
+    \fi
+  }
+\makeatother
+\usepackage{fancyhdr}
+  \pagestyle{fancy}
+  \fancyhf{}
+  \renewcommand{\headrulewidth}{0pt}
+  \fancyhead[LO, RE]{\thepage}
+
+  \fancyfoot[R]{
+    \iffancylastpage{Revision Nr. 1.0.0 | 27. Dezember 2026}{}%
+  }
+
+\usepackage{stackengine}
+  \setstackEOL{\cr}
+
+\begin{document}
+
+\section{Editorische Anmerkungen}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=\textwidth]{source/image_stimmbuch.png}
+\caption{Auszug aus dem Stimmbuch der Quintus-Stimme}
+\end{figure}
+
+
+\begin{multicols}{2}
+
+\subsection{Quelle}
+
+Der vorliegenden Edition liegt zugrunde die Originalausgabe der \emph{Cantiones
+Sacræ}, veröffentlicht 1619 in Antwerpen bei Peeter van der Phaliesen
+(\enquote{Petrus Phalesius}), auf Basis der Digitalisate der Stimmbücher, die
+auf IMSLP verfügbar
+sind.\footnote{https://imslp.org/wiki/Cantiones\_Sacrae\_(Sweelinck,\_Jan\_Pieterszoon)}
+
+\subsection{Schlüsselung und Transposition}
+
+Im Original ist das Stück in hoher Schlüsselung (die Schlüssel in den Stimmen
+sind G2, G2, C2, C3, C4) ohne Vorzeichen (\enquote{cantus durus}) notiert.
+  Entsprechend der Aufführungspraxis des frühen 17. Jahrhunderts, nach der
+  Stücke in hoher Schlüsselung um eine Quarte oder Quinte abwärts transponiert
+  wurden,\footnote{vgl. Patrizio Barbieri, \emph{‚Chiavette‘ and Modal
+  Transposition in Italian Practice (c. 1500–1837)}, in: Recercare 3, S. 5–79;
+  sowie Bruce Haynes, \emph{A History of Performing Pitch}, Lanham, MD 2002, S.
+  71–76} wurde die vorliegende Ausgabe um eine Quarte abwärts nach G-Dur
+  transponiert.
+
+Die Originalschlüssel und Anfangstöne sind in den vorangestellten Incipits
+dokumentiert.
+
+Die Stimme des Quintus, die denselben G2-Schlüssel und denselben Tonumfang wie
+der Cantus aufweist, ist hier dem Sopran II (SSATB) zugewiesen.
+
+\subsection{Mensur und Rhythmus}
+
+Die Notenwerte wurden dem Original entsprechend beibehalten. Der Wechsel von
+  \(\mathbf{C}\frac{\mathbf{3}}{\mathbf{2}}\) zu \(\mathbf{C}\) folgt der
+  \emph{Proportio Sesquialtera} (3:2), bei der ein ganzer Dreiertakt (drei
+  Halbe) exakt die zeitliche Dauer eines geraden Taktes (zwei Halbe) einnimmt.
+
+\subsection{Textverteilung und Bögen}
+
+Die Textverteilung folgt dem Original. Textwiederholungen, die im Original durch
+  ein Textwiederholungszeichen angedeutet sind, wurden ausgeschrieben. Sämtliche
+  Legatobögen über Melismen sind editorische Ergänzungen zur Erleichterung der
+  praktischen Ausführung.
+
+\subsection{Schreibung}
+
+Die Schreibung wurde modernisiert:
+
+  Die vorliegende Ausgabe schreibt
+\enquote{Salvator} statt im Original \enquote{Saluator}.
+
+  An einigen Stellen schreibt das Original Titulus-Zeichen statt des Buchstaben
+  \emph{n}. Die Verwendung ist in der Quelle uneinheitlich, und folgt wohl
+  pragmatischen Erwägungen im Drucksatz. So tauchen etwa sowohl die Schreibweise
+  \enquote{archãgeli} als auch \enquote{archangeli} auf. Die vorliegende Ausgabe
+  schreibt die durch Titulus angedeuteten Konsonanten durchgehend aus.
+
+  Die Interpunktion ist im Original uneinheitlich, so steht zum mitunter
+  \enquote{Noe Noe Noe, Alleluia.}, mitunter auch \enquote{Noe Noe Noe.
+  Alleluia.} (ohne Komma). Die Interpunktion der vorliegenden Ausgabe weicht
+  frei vom Original ab, mit dem Ziel, die Übersichtlichkeit zu erhöhen.
+
+\end{multicols}
+
+\clearpage
+
+\section{Kommentar zum Text}
+
+\subsection{Interlinearübersetzung}
+
+\begin{center}
+\setstackgap{L}{13pt}
+\let\origvspace\vspace
+\renewcommand{\vspace}[1]{\origvspace{10pt}}
+\input{translation.iltex}
+\renewcommand{\vspace}[1]{\origvspace{#1}}
+\end{center}
+
+\begin{multicols}{5}
+  \small
+  \noindent Abl.: \textit{Ablativ} \\
+  Akt.: \textit{Aktiv} \\
+  Dat.: \textit{Dativ} \\
+  Ind.: \textit{Indikativ} \\
+  Nom.: \textit{Nominativ} \\
+  Part.: \textit{Partizip} \\
+  Perf.: \textit{Perfekt} \\
+  Pers.: \textit{Person} \\
+  Pl.: \textit{Plural} \\
+  Präs.: \textit{Präsens} \\
+  Sgl.: \textit{Singular} \\
+\end{multicols}
+
+\noindent
+\begin{minipage}[t]{0.48\textwidth}
+\subsection{Deutsche Übersetzung}
+
+Heute ist Christus geboren.\\
+Noe.\\
+Heute ist der Heiland erschienen.\\
+Halleluja.\\
+Heute singen die Engel auf Erden,\\
+es freuen sich die Erzengel.\\
+Heute jubeln die Gerechten und sprechen:\\
+Ehre sei Gott in der Höhe.
+\end{minipage}\hfill
+\begin{minipage}[t]{0.48\textwidth}
+\subsection{Englische Übersetzung}
+
+Today Christ is born.\\
+Noe.\\
+Today the Saviour has appeared.\\
+Alleluia.\\
+Today the angels sing on earth,\\
+the archangels rejoice.\\
+Today the righteous exult, saying:\\
+Glory to God in the highest.
+\end{minipage}
+
+\end{document}
