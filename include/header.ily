@@ -99,7 +99,7 @@ stencil."
         \epsfile #X #30 #"../../../include/logo.eps"
         \vspace #2
         \abs-fontsize #20 { \with-url  "http://www.nun-singet-und-seid-froh.info" { "www.nun-singet-und-seid-froh.info" } }
-        \vspace 2
+        \vspace #2
         \line { \abs-fontsize #20 { "– Nr. " \noInNsusf " –"} }
         \vspace #2
       }
