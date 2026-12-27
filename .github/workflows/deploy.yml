@@ -13,8 +13,8 @@ jobs:
         with:
           fetch-depth: 0
 
-      - name: Install zip
-        run: sudo apt-get update && sudo apt-get install -y zip
+      - name: Install zip and Poppler
+        run: sudo apt-get update && sudo apt-get install -y zip poppler-utils
 
       - name: Pull compile images
         run: |
@@ -122,7 +122,7 @@ jobs:
 
           rsync -az \
             -e "$rsync_ssh" \
-            site/index.html "${remote}:${remote_root}/index.html"
+            site/index.html "${remote}:${remote_root}/"
 
           if [ -s upload-folders ]; then
             while IFS= read -r folder; do

@@ -11,8 +11,8 @@ jobs:
     steps:
     - uses: actions/checkout@v4
 
-    - name: Install zip
-      run: sudo apt-get update && sudo apt-get install -y zip
+    - name: Install zip and Poppler
+      run: sudo apt-get update && sudo apt-get install -y zip poppler-utils
 
     - name: Pull compile images
       run: |
