@@ -61,3 +61,7 @@ Temporary Items
 # Custom
 *.zip
 mediawiki.txt
+
+# Staged website
+site/
+deploy-manifest.json
