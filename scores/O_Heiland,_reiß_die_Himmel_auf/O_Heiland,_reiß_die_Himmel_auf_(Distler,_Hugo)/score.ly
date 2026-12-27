@@ -79,13 +79,14 @@
 
   \score {
     %for MIDI
-    %\commonVoice
     \new Staff <<
+      \commonVoice
       \backgroundVoice
       \new Voice = "sopI" { \global \sopIVoice }
       \new Voice = "sopII" { \global \sopIIVoice }
       \new Voice = "alt" { \global \altVoice }
     >>
+    \stafftovoice
   } %end of score (MIDI)
 
 } %end of book
