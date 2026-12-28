@@ -84,6 +84,8 @@
       >>
       \new Lyrics \lyricsto "bas" { \set ignoreMelismata = ##t \basLyrics }
     >>
+
+
   } %end of score (PDF)
 
   \score {
