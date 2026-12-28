@@ -19,5 +19,5 @@
 
 \layout {
   indent = 5\cm
-  incipit-width = 3\cm
+  incipit-width = 2\cm
 }

@@ -17,21 +17,21 @@ sopIIncipit = {
   \clef "mensural-g"
   \key c \major
   \time 3/2
-  \relative c'' { c2. }
+  \relative c'' { r\breve c2. }
 }
 
 sopIIIncipit = {
   \clef "mensural-g"
   \key c \major
   \time 3/2
-  \relative c'' { g2. }
+  \relative c'' { r\breve g2. }
 }
 
 altIncipit = {
   \clef "mensural-c2"
   \key c \major
   \time 3/2
-  \relative c' { e2. }
+  \relative c' { r\breve e2. }
 }
 
 tenIncipit = {
@@ -45,7 +45,7 @@ basIncipit = {
   \clef "mensural-c4"
   \key c \major
   \time 3/2
-  \relative c' { c2. }
+  \relative c' { r\breve c2. }
 }
 
 sopIArt = { }
