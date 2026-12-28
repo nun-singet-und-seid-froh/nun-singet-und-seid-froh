@@ -64,6 +64,7 @@ Temporary Items
 # Custom
 *.zip
 mediawiki.txt
+.point-and-click
 
 # Staged website
 site/

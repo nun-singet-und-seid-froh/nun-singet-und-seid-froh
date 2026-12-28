@@ -25,21 +25,32 @@ GSDOCKER := $(DOCKERRUN) docker.io/minidocks/ghostscript:latest
 GS := $(or $(GSHOST),$(GSDOCKER))
 
 ILTEX := $(patsubst %.ilf,%.iltex,$(wildcard *.ilf))
+PAC_STAMP := .point-and-click
+PAC_DEP := $(wildcard $(PAC_STAMP))
 
 all: midi zip 
 
 sheet: $(DIRNAME)-sheet.pdf
 
+edit: $(PAC_STAMP)
+
 midi: $(DIRNAME).midi
 
 zip: $(DIRNAME).zip
 
-$(DIRNAME).pdf: $(DIRNAME)-sheet.pdf $(DIRNAME)-commentary.pdf
+$(DIRNAME).pdf: $(DIRNAME)-sheet.pdf $(DIRNAME)-commentary.pdf $(PAC_DEP)
 	$(GS) -dBATCH -dNOPAUSE -q -sDEVICE=pdfwrite -dDOPDFMARKS=true -sOutputFile="$(DIRNAME).pdf" "$(DIRNAME)-sheet.pdf" "$(DIRNAME)-commentary.pdf"
 
-$(DIRNAME)-sheet.pdf $(DIRNAME).midi: $(LYS)
+$(DIRNAME)-sheet.pdf $(DIRNAME).midi: $(LYS) $(PAC_DEP)
 	$(LILY) -dno-point-and-click -o "$(DIRNAME)" $<
 	mv "$(DIRNAME).pdf" "$(DIRNAME)-sheet.pdf"
+	rm -f "$(PAC_STAMP)"
+
+$(PAC_STAMP): $(LYS) $(DIRNAME)-commentary.pdf
+	$(LILY) -o "$(DIRNAME)" $<
+	mv "$(DIRNAME).pdf" "$(DIRNAME)-sheet.pdf"
+	$(GS) -dBATCH -dNOPAUSE -q -sDEVICE=pdfwrite -dDOPDFMARKS=true -sOutputFile="$(DIRNAME).pdf" "$(DIRNAME)-sheet.pdf" "$(DIRNAME)-commentary.pdf"
+	touch "$(PAC_STAMP)"
 
 %.iltex: %.ilf
 	$(PYTHON) ../../../tools/ilf2iltex.py $<
@@ -65,6 +76,7 @@ clean:
 	rm -f *.log
 	rm -f *.out
 	rm -f translation.iltex
+	rm -f "$(PAC_STAMP)"
 
 
-.PHONY: all clean midi zip
+.PHONY: all clean midi zip sheet edit
