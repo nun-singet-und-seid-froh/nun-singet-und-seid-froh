@@ -29,13 +29,13 @@ poetSurName             = "" % e.g. "Gerhardt"
 poetLifedata            = "" % e.g. "1607-1676"
 textDate                = ""
 
-% if the lyrics are a translation 
+% if the lyrics are a translation
 translatorChristianName = "" % e.g. "Martin"
 translatorSurName       = "" % e.g. "Luther"
 translatorLifedata      = "" % e.g. "1483-1546"
 translationDate         = ""
 
-opus                    = "Geistliche Chor-Music (op. 11)" 
+opus                    = "Geistliche Chor-Music (op. 11)"
 noInOpus                = "12"
 titleInOpus             = ""
 
@@ -44,8 +44,8 @@ vers                    = "1.0.0" % write "0.0.0" for the first draft
 noInNsusf               = "23" % write "X" as long piece is not ready to be published
 
 % other meta-data, used for the MediaWiki-output
-epoque                  = "" 
-language                = "" 
+epoque                  = "Frühbarock"
+language                = "deutsch"
 instrumentation         = "SATTB" % "SATB", "SSAATTBB", etc.
 difficulty              = "" % "sehr leicht", "leicht", "mittelschwer", "schwer", "sehr schwer"
 form                    = "Motette" % "Motette", "Strophenlied", "Durchkomponiertes Lied"

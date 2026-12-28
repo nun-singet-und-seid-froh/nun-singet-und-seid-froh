@@ -29,13 +29,13 @@ poetSurName             = "" % e.g. "Gerhardt"
 poetLifedata            = "" % e.g. "1607-1676"
 textDate                = ""
 
-% if the lyrics are a translation 
+% if the lyrics are a translation
 translatorChristianName = "" % e.g. "Martin"
 translatorSurName       = "" % e.g. "Luther"
 translatorLifedata      = "" % e.g. "1483-1546"
 translationDate         = ""
 
-opus                    = "Newe Weihnacht Liedlein" 
+opus                    = "Newe Weihnacht Liedlein"
 noInOpus                = "3"
 titleInOpus             = ""
 
@@ -44,8 +44,8 @@ vers                    = "1.0.0" % write "0.0.0" for the first draft
 noInNsusf               = "26" % write "X" as long piece is not ready to be published
 
 % other meta-data, used for the MediaWiki-output
-epoque                  = "renaissance" 
-language                = "deutsch" 
+epoque                  = "Renaissance"
+language                = "deutsch"
 instrumentation         = "SSAATTBB" % "SATB", "SSAATTBB", etc.
 difficulty              = "" % "sehr leicht", "leicht", "mittelschwer", "schwer", "sehr schwer"
 form                    = "Motette" % "Motette", "Strophenlied", "Durchkomponiertes Lied"
