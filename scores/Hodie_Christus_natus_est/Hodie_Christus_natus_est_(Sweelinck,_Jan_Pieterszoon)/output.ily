@@ -18,6 +18,16 @@
 }
 
 \layout {
+  \context {
+    \Staff
+    \hide Staff.BarLine
+    \RemoveEmptyStaves
+    \override VerticalAxisGroup.remove-first = ##t
+  }
+  \context {
+    \Voice
+    \remove "Forbid_line_break_engraver"
+  }
   indent = 5\cm
-  incipit-width = 2\cm
+  incipit-width = 3\cm
 }
