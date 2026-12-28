@@ -20,6 +20,9 @@ lilypond-book/
 # Commentaries
 translation.iltex
 
+# Python
+__pycache__/
+
 # Vim
 ## swap
 [._]*.s[a-w][a-z]
@@ -61,3 +64,8 @@ Temporary Items
 # Custom
 *.zip
 mediawiki.txt
+
+# Staged website
+site/
+build/
+deploy-manifest.json

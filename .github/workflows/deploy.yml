@@ -1,0 +1,146 @@
+name: Build and deploy
+
+on:
+  push:
+    branches: [ "master" ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Install zip and Poppler
+        run: sudo apt-get update && sudo apt-get install -y zip poppler-utils
+
+      - name: Pull compile images
+        run: |
+          docker pull ghcr.io/nun-singet-und-seid-froh/lilypond:v0.10.0
+          docker pull ghcr.io/nun-singet-und-seid-froh/xelatex:v0.10.0
+          docker pull docker.io/minidocks/ghostscript:latest
+
+      - name: Build website
+        run: |
+          if [ "${{ github.event_name }}" = "push" ]; then
+            python3 tools/build_site.py \
+              --output site \
+              --changed-from "${{ github.event.before }}" \
+              --manifest deploy-manifest.json
+          else
+            python3 tools/build_site.py \
+              --output site \
+              --manifest deploy-manifest.json
+          fi
+
+      - name: Upload website artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: site
+          path: |
+            site
+            deploy-manifest.json
+          if-no-files-found: error
+
+  deploy:
+    needs: build
+    if: github.ref == 'refs/heads/master' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - name: Download website artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: site
+          path: .
+
+      - name: Deploy over SSH
+        env:
+          SSH_PRIVATE_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
+          SSH_KNOWN_HOSTS: ${{ secrets.SSH_KNOWN_HOSTS }}
+          SSH_HOST: ${{ vars.SSH_HOST }}
+          SSH_USER: ${{ vars.SSH_USER }}
+          REMOTE_PATH: ${{ vars.REMOTE_PATH }}
+        run: |
+          set -euo pipefail
+          test -f deploy-manifest.json
+          test -d site
+
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+
+          manifest = json.loads(Path("deploy-manifest.json").read_text(encoding="utf-8"))
+          print(f"mode={manifest['mode']}")
+          print(f"skip={str(manifest['skip']).lower()}")
+          print(f"reason={manifest['reason']}")
+          Path("deploy-mode").write_text(manifest["mode"], encoding="utf-8")
+          Path("deploy-skip").write_text("1" if manifest["skip"] else "0", encoding="utf-8")
+          folders = manifest.get("upload_folders", []) + manifest.get("delete_folders", [])
+          for folder in folders:
+              if not str(folder).isdigit():
+                  raise SystemExit(f"Invalid edition folder: {folder}")
+          Path("upload-folders").write_text(
+              "".join(f"{folder}\n" for folder in manifest.get("upload_folders", [])),
+              encoding="utf-8",
+          )
+          Path("delete-folders").write_text(
+              "".join(f"{folder}\n" for folder in manifest.get("delete_folders", [])),
+              encoding="utf-8",
+          )
+          PY
+
+          if [ "$(cat deploy-skip)" = "1" ]; then
+            echo "Nothing to publish: $(python3 -c 'import json; print(json.load(open("deploy-manifest.json"))["reason"])')"
+            exit 0
+          fi
+
+          test -n "$SSH_PRIVATE_KEY"
+          test -n "$SSH_KNOWN_HOSTS"
+          test -n "$SSH_HOST"
+          test -n "$SSH_USER"
+          test -n "$REMOTE_PATH"
+
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$SSH_PRIVATE_KEY" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          printf '%s\n' "$SSH_KNOWN_HOSTS" > ~/.ssh/known_hosts
+          chmod 644 ~/.ssh/known_hosts
+
+          rsync_ssh="ssh -i ~/.ssh/deploy_key -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes"
+          remote="${SSH_USER}@${SSH_HOST}"
+          remote_root="${REMOTE_PATH%/}"
+
+          if [ "$(cat deploy-mode)" = "full" ]; then
+            rsync -az --delete \
+              -e "$rsync_ssh" \
+              site/ "${remote}:${remote_root}/"
+            exit 0
+          fi
+
+          rsync -az \
+            -e "$rsync_ssh" \
+            site/index.html "${remote}:${remote_root}/"
+
+          if [ -s upload-folders ]; then
+            while IFS= read -r folder; do
+              [ -n "$folder" ] || continue
+              test -d "site/${folder}"
+              rsync -az --delete \
+                -e "$rsync_ssh" \
+                "site/${folder}/" "${remote}:${remote_root}/${folder}/"
+            done < upload-folders
+          fi
+
+          if [ -s delete-folders ]; then
+            empty_dir="$(mktemp -d)"
+            while IFS= read -r folder; do
+              [ -n "$folder" ] || continue
+              rsync -az --delete \
+                -e "$rsync_ssh" \
+                "${empty_dir}/" "${remote}:${remote_root}/${folder}/"
+            done < delete-folders
+            rmdir "$empty_dir"
+          fi
