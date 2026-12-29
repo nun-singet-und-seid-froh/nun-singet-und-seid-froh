@@ -13,26 +13,37 @@ jobs:
         with:
           fetch-depth: 0
 
-      - name: Install zip and Poppler
-        run: sudo apt-get update && sudo apt-get install -y zip poppler-utils
-
-      - name: Pull compile images
-        run: |
-          docker pull ghcr.io/nun-singet-und-seid-froh/lilypond:v0.10.0
-          docker pull ghcr.io/nun-singet-und-seid-froh/xelatex:v0.10.0
-          docker pull docker.io/minidocks/ghostscript:latest
+      - name: Pull compile image
+        run: docker pull ghcr.io/nun-singet-und-seid-froh/utils:v0.16.0
 
       - name: Build website
         run: |
+          gitcommon="$(cd "$(git rev-parse --git-common-dir)" && pwd)"
           if [ "${{ github.event_name }}" = "push" ]; then
-            python3 tools/build_site.py \
-              --output site \
-              --changed-from "${{ github.event.before }}" \
-              --manifest deploy-manifest.json
+            docker run --rm \
+              -e LANG=C.UTF-8 \
+              -e LC_ALL=C.UTF-8 \
+              -e NSUSF_IN_CONTAINER=1 \
+              -v "$PWD:$PWD" \
+              -v "$gitcommon:$gitcommon" \
+              -w "$PWD" \
+              ghcr.io/nun-singet-und-seid-froh/utils:v0.16.0 \
+              python3 tools/build_site.py \
+                --output site \
+                --changed-from "${{ github.event.before }}" \
+                --manifest deploy-manifest.json
           else
-            python3 tools/build_site.py \
-              --output site \
-              --manifest deploy-manifest.json
+            docker run --rm \
+              -e LANG=C.UTF-8 \
+              -e LC_ALL=C.UTF-8 \
+              -e NSUSF_IN_CONTAINER=1 \
+              -v "$PWD:$PWD" \
+              -v "$gitcommon:$gitcommon" \
+              -w "$PWD" \
+              ghcr.io/nun-singet-und-seid-froh/utils:v0.16.0 \
+              python3 tools/build_site.py \
+                --output site \
+                --manifest deploy-manifest.json
           fi
 
       - name: Upload website artifact

@@ -3,10 +3,19 @@ SHELL=/bin/bash
 DIRNAME=$(shell basename "$(PWD)")
 META=meta.ily
 LYS=score.ly voices.ily $(META) lyrics.ily output.ily ../../../include/header.ily ../../../include/paper.ily ../../../include/sound.ily
+IMAGE := ghcr.io/nun-singet-und-seid-froh/utils:v0.16.0
 NSUSF := $(shell git rev-parse --show-toplevel)
 VOLUMESUFFIX := $(if $(and $(shell command -v getenforce),$(findstring Enforcing,$(shell getenforce))),:Z,)
-LILYDOCKER := docker run -e LANG=C.UTF-8 -e LC_ALL=C.UTF-8 -v "$(NSUSF):$(NSUSF)$(VOLUMESUFFIX)" -w "$(PWD)" --rm ghcr.io/nun-singet-und-seid-froh/lilypond:v0.10.0 lilypond
-LILY := $(LILYDOCKER)
+DOCKERRUN := docker run -e LANG=C.UTF-8 -e LC_ALL=C.UTF-8 -v "$(NSUSF):$(NSUSF)$(VOLUMESUFFIX)" -w "$(PWD)" --rm
+
+ifeq ($(NSUSF_IN_CONTAINER),1)
+LILY := lilypond
+ZIP := zip
+else
+LILY := $(DOCKERRUN) $(IMAGE) lilypond
+ZIP := $(DOCKERRUN) $(IMAGE) zip
+endif
+
 PAC_STAMP := .point-and-click
 PAC_DEP := $(wildcard $(PAC_STAMP))
 
@@ -21,10 +30,10 @@ midi: $(DIRNAME).midi
 zip: $(DIRNAME).zip
 
 $(DIRNAME).zip: $(DIRNAME).pdf $(DIRNAME).midi
-	zip "$(DIRNAME)" *.pdf *.midi
+	$(ZIP) "$(DIRNAME)" *.pdf *.midi
 
 $(DIRNAME)_(midis).zip: $(DIRNAME).pdf $(DIRNAME).midi
-	zip "$(DIRNAME)" *.midi
+	$(ZIP) "$(DIRNAME)" *.midi
 
 $(DIRNAME).pdf $(DIRNAME).midi: $(LYS) $(PAC_DEP)
 	$(LILY) -dno-point-and-click -o "$(DIRNAME)" $<
