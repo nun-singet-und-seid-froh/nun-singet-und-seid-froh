@@ -9,6 +9,7 @@
 
 % this is standard version 1.0: SATB/homophonic
 
+\version "2.24.0"
 sopLyrics = \lyricmode {
   <<
     {

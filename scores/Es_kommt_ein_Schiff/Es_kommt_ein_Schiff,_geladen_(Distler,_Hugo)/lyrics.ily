@@ -7,6 +7,7 @@
 
 % based on templates/SSA/SSA/modern/lyrics.ily
 
+\version "2.24.0"
 sopILyrics = \lyricmode {
   \set stanza =  "1. " Es kommt ein Schiff, ge -- la -- den
   bis an sein’ höch -- sten Bord;

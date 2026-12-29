@@ -7,6 +7,7 @@
 
 % based on templates/SAM/two-systems/modern/lyrics.ily
 
+\version "2.24.0"
 sopOneLyrics = \lyricmode {
   \set stanza = "1. " 
   Ma -- ri -- a durch ein’ Dorn -- wald ging,

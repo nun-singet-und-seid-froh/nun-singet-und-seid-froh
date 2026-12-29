@@ -9,6 +9,7 @@
 
 % the lyrics within the staves
 
+\version "2.24.0"
 sopILyrics = \lyricmode {
   % the incomplete Alleluia in last line may be a mistake in the original
   Ein Kind ge -- bor’n zu Beth -- le -- hem, zu Beth -- le -- hem

@@ -7,6 +7,7 @@
 
 % based on templates/SSATTBB/[SS][AA][TT][BB]/modern/lyrics.ily
 
+\version "2.24.0"
 sopILyrics = \lyricmode {
   Herr, Gott, du bist un -- sre Zu -- flucht für und für.
   E -- he denn die Ber -- ge wor -- den,

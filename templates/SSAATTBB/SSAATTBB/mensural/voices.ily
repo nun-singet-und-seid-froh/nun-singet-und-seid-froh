@@ -8,6 +8,7 @@
 % based on templates/SSAATTBB/SSAATTBB/mensural/voices.ily
 
 % common settings of all voices
+\version "2.24.0"
 global = {
   \key f \major
   \time 3/4

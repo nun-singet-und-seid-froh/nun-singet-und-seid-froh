@@ -7,6 +7,7 @@
 
 % based on templates/SSAATTBB/[SATB][SATB]/mensural/voices.ily
 
+\version "2.24.0"
 global = {
   \key f \major
   \time 3/2

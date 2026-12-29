@@ -7,6 +7,7 @@
 
 % based on templates/SATTB/SATTB/modern/lyrics.ily
 
+\version "2.24.0"
 sopLyrics = \lyricmode {
   % for song with stanzas
   %\set stanza =  "1. "

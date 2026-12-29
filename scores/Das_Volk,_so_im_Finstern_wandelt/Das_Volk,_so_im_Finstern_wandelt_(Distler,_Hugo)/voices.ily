@@ -4,6 +4,7 @@
 % following bar is given as 3/4 while in fact it is 7/8 - as printed correctly on 
 % page 6
 
+\version "2.24.0"
 global = {
   \key c \major
   \partial 4

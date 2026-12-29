@@ -9,6 +9,7 @@
 % this is version 1.0 of the meta.ily
 
 % the meta-data printed in the sheet
+\version "2.24.0"
 title                   = "Kommt und lasst uns Christum ehren"
 
 % composer is the one who wrote the melody (leave this empty if it is identical to the arranger)

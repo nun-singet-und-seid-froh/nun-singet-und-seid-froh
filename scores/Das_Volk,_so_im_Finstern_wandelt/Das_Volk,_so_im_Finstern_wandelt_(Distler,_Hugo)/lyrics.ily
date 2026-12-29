@@ -1,3 +1,4 @@
+\version "2.24.0"
 sopLyrics = \lyricmode {
     Das Volk, so im Fin -- stern wan -- delt,
     so im Fin -- stern wan -- delt,

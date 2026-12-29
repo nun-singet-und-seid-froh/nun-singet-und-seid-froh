@@ -11,6 +11,7 @@
 
 
 % the meta-data printed in the sheet
+\version "2.24.0"
 title                   = "In dulci jubilo"
 
 % composer is the one who wrote the melody (leave this empty if it is identical to the arranger)

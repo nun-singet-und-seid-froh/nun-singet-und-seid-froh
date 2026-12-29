@@ -8,6 +8,7 @@
 % based on templates/SATTB/modern/voices.ily
 
 % common settings of all voices
+\version "2.24.0"
 global = {
   \override Staff.BarLine.allow-span-bar = ##f
   \autoBeamOff

@@ -9,6 +9,7 @@
 
 % the lyrics within the staves
 
+\version "2.24.0"
 sopLyrics = \lyricmode {
   <<
     { \set stanza = "1." Wie soll ich dich emp -- fan -- gen und wie be -- gegn' ich dir? }

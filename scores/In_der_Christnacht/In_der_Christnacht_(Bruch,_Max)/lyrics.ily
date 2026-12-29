@@ -2,6 +2,7 @@
 
 % the lyrics within the staves
 
+\version "2.24.0"
 sopLyrics = \lyricmode {
       \set stanza = "1."
       Dies ist die Nacht, da mir er -- schie -- nen

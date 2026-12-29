@@ -9,6 +9,7 @@
 
 % definitions for writing the dynamics in the markup
 
+\version "2.24.0"
 #(define-markup-command (cresc layout props dest)(number?)
   #:properties ((thickness 0.1)
                 (direction 1))

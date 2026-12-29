@@ -2,6 +2,7 @@
 
 % the lyrics within the staves
 
+\version "2.24.0"
 sopLyrics = \lyricmode {
    Al -- so, al -- so hat Gott die Welt ge -- liebt, 
    dass er sei -- nen ein -- ge -- bor -- nen Sohn,

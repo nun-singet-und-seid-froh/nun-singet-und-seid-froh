@@ -1,3 +1,4 @@
+\version "2.24.0"
 global = {
   \override Staff.BarLine.allow-span-bar = ##f
   \key g \major

@@ -7,6 +7,7 @@
 
 % based on templates/SSAATTBB/SSAATTBB/modern/voices.ily
 
+\version "2.24.0"
 global = {
   \key c \major
   \time 4/4

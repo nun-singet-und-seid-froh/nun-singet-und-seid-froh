@@ -6,6 +6,7 @@
 %          Verse 1           %
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
+\version "2.24.0"
 sopLyricsVerseOne = \lyricmode {
   {
     <<

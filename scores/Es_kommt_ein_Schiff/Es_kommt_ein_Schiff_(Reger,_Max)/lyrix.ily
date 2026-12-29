@@ -2,6 +2,7 @@
 
 % the lyrics within the staves
 
+\version "2.24.0"
 sopLyrix = \lyricmode {
   \set stanza =  "1. " Es kommt ein Schiff, ge -- la -- den
   bis an den höchs -- ten Bord;

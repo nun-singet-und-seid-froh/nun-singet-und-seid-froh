@@ -7,6 +7,7 @@
 
 % based on templates/SSAATTBB/[SS][AA][TT][BB]/modern/voices.ily
 
+\version "2.24.0"
 global = {
   %\override Staff.BarLine.allow-span-bar = ##f
   \key f \major

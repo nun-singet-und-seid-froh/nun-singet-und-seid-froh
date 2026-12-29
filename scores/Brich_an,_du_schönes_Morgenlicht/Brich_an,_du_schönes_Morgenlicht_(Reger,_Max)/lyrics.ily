@@ -9,6 +9,7 @@
 
 % the lyrics within the staves
 
+\version "2.24.0"
 commonLyrics = 
 \lyricmode {
   \set stanza = "1." 

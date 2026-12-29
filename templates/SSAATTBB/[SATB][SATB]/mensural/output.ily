@@ -7,6 +7,7 @@
 
 %#(set-global-staff-size 18)
 
+\version "2.24.0"
 \paper{
   % system-count = 3
   % systems-per-page = 3

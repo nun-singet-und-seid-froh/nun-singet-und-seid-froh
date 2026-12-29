@@ -7,6 +7,7 @@
 
 % based on templates/SATB/SATB/mensural/lyrics.ily
 
+\version "2.24.0"
 sopLyrics = \lyricmode {
   Al -- so hat Gott die Welt ge -- lie -- bet,__
   al -- so hat Gott die Welt ge -- lie -- bet,__

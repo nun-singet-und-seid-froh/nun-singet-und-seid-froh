@@ -1,6 +1,7 @@
 % modification of templates/SATTB/modern/voices.ily
 
 % common settings of all voices
+\version "2.24.0"
 global = {
   \key g \major
   \time 2/2

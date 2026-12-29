@@ -7,6 +7,7 @@
 
 % the layout-information
 % these definitions will be used to suppress page numbering on second page (which is the first page after the cover page)
+\version "2.24.0"
 #(define (looking-up layout props symbol)
    (define (ancestor layout)
      "Return the topmost layout ancestor"

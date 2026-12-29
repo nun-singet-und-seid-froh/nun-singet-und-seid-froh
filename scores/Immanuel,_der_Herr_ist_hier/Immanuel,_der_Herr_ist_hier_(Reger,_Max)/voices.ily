@@ -7,6 +7,7 @@
 
 % based on templates/SATB/(SA)(TB)/modern/voices.ily
 
+\version "2.24.0"
 piuF = #(make-dynamic-script
             (markup #:normal-text #:italic "più"
                     #:dynamic "f"))

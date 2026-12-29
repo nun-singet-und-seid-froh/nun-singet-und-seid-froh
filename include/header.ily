@@ -5,6 +5,7 @@
 %               please contact us at mail@nun-singet-und-seid-froh.info                 %
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
+\version "2.24.0"
 #(define-markup-command (my-wordwrap-field layout props align symbol)
    (number? symbol?)
    #:properties ((baseline-skip))

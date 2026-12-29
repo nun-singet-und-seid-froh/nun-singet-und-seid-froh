@@ -7,6 +7,7 @@
 
 % based on templates/SSATBB/SSATBB/modern/voices.ily
 
+\version "2.24.0"
 #(define-markup-command (arrow-at-angle layout props angle-deg length fill)
    (number? number? boolean?)
    (let* (

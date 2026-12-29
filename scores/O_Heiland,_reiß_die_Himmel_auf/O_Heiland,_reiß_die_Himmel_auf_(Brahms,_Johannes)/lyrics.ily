@@ -9,6 +9,7 @@
 
 % the lyrics within the staves
 
+\version "2.24.0"
 sopLyrix = \lyricmode {
   \set stanza = "1. "
   O Hei -- land, reiß die Him -- mel auf,

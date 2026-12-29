@@ -7,6 +7,7 @@
 
 % based on templates/SATB/SATB/mensural/lyrics.ily
 
+\version "2.24.0"
 sopLyrics = \lyricmode {
   % for song with stanzas
   %\set stanza =  "1. "

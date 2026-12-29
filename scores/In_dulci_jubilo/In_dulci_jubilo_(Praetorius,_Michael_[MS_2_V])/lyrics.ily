@@ -1,3 +1,4 @@
+\version "2.24.0"
 sopILyrics = \lyricmode {
 	In dul -- ci ju -- bi -- lo, __ _ _
 	nun sin -- _ _ get und seid froh, __ _ _ _ _

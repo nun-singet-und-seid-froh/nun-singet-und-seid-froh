@@ -1,3 +1,4 @@
+\version "2.24.0"
 #(define-markup-command (openBracket layout props heitgh) (number?)
   (interpret-markup layout props
     (markup #:line (#:with-dimensions (cons 0 0) (cons 0 0)

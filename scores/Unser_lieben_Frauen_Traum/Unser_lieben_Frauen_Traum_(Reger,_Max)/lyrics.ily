@@ -7,6 +7,7 @@
 
 % based on templates/SSATBB/SSATBB/lyrics.ily
 
+\version "2.24.0"
 stanzaILyrics = \lyricmode {
       \set stanza = "1. "
       Und4 un2 -- ser4 lie2-- ben4 Frau2. -- en2 der4 trau2 -- met,4 trau2 -- met4 ihr2 ein4 Traum:2

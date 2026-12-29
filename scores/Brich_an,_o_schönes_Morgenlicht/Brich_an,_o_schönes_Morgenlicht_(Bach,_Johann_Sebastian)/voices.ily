@@ -8,6 +8,7 @@
 % based on templates/SATB/(SA)(TB)/modern/voices.ily
 
 % common settings of all voices
+\version "2.24.0"
 global = {
   \key g \major
   \time 4/4 

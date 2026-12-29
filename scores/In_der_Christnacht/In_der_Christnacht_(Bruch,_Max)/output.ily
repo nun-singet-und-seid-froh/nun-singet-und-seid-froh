@@ -1,5 +1,6 @@
 %#(set-global-staff-size 16.8)
 
+\version "2.24.0"
 \midi {
   \tempo 4=90
 }

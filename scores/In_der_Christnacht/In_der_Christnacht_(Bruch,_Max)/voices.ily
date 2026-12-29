@@ -1,6 +1,7 @@
 % this is standard version 1.0: SATB/polyphonic
 
 % common settings of all voices
+\version "2.24.0"
 global = {
   \override Staff.BarLine.allow-span-bar = ##f
   \dynamicUp

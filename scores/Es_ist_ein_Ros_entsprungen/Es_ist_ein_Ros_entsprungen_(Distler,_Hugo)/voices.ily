@@ -2,6 +2,7 @@
 %they are not synchronized - bar numbers do not necessarily appear
 %at the same time - because the different voices use different meters
 
+\version "2.24.0"
 origBreak = { \break }
 origNoBreak = { \noBreak }
 

@@ -7,6 +7,7 @@
 
 % based on templates/SATTB/SATTB/modern/voices.ily
 
+\version "2.24.0"
 piuf =
 #(make-dynamic-script
   (markup #:line

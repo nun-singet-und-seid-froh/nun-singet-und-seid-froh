@@ -7,6 +7,7 @@
 
 % based on templates/SSA/SSA/modern/lyrics.ily
 
+\version "2.24.0"
 sopILyrics = \lyricmode {
   % for song with stanzas
   %\set stanza =  "1. "

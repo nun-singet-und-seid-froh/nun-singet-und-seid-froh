@@ -7,6 +7,7 @@
 
 % based on templates/SSA/SSA/modern/lyrics.ily
 
+\version "2.24.0"
 sopILyrics = \lyricmode {
   \set stanza =  "1. "
 	O Hei -- land, reiß die Him -- mel auf,

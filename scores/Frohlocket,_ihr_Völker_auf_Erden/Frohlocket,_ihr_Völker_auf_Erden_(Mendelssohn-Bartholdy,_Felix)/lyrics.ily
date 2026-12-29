@@ -1,3 +1,4 @@
+\version "2.24.0"
 sopILyrics = \lyricmode {
   Froh -- loc -- ket, ihr Völ -- ker auf Er -- den,
   und prei -- set Gott!

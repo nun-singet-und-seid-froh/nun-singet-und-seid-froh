@@ -1,5 +1,6 @@
 % based on templates/SATB/SATB/modern/lyrix.ily
 
+\version "2.24.0"
 sopLyrics = \lyricmode {
   Vir -- ga Jes -- se,
   vir -- ga Jes -- se, 

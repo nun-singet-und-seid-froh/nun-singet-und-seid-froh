@@ -8,6 +8,7 @@
 % based on templates/SATB/(SA)(TB)/modern/lyrics.ily
 
 % the lyrics within the staves
+\version "2.24.0"
 sopLyrics = \lyricmode {
   <<
     {

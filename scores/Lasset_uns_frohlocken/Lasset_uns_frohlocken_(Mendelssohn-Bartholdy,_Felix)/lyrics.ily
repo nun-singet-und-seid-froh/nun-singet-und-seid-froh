@@ -7,6 +7,7 @@
 
 % based on templates/SSATTBB/[SS][AA][TT][BB]/modern/lyrics.ily
 
+\version "2.24.0"
 sopILyrics = \lyricmode {
   Las -- set uns froh -- lo -- cken,
   las -- set uns froh -- lo -- cken,

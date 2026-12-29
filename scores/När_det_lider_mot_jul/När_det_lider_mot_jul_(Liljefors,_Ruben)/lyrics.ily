@@ -7,6 +7,7 @@
 
 % based on templates/SATB/SATB/modern/lyrics.ily
 
+\version "2.24.0"
 sopLyrics = \lyricmode {
   Det strå -- lar en stjär -- na för -- un -- der -- ligt blid,
   i ös -- ter på him -- len hon står.

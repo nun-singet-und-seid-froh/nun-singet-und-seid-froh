@@ -1,6 +1,7 @@
 % enter the data below according to *conventions/conventions concerning meta.ily.md*
 
 % the meta-data printed in the sheet
+\version "2.24.0"
 title             = "Frohlocket, ihr Völker auf Erden"
 
 %composer is the one who wrote the melody

@@ -1,6 +1,7 @@
 % this is standard version 1.0: SATTB
 
 % common settings of all voices
+\version "2.24.0"
 global = {
   \key as \major
   \time 3/4

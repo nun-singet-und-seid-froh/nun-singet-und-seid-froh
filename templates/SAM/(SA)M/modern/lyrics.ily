@@ -7,6 +7,7 @@
 
 % based on templates/SAM/two-systems/modern/lyrics.ily
 
+\version "2.24.0"
 commonLyrics = \lyricmode {
   \set stanza = "1. "
 }
