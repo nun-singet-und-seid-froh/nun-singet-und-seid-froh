@@ -14,7 +14,7 @@ sopILyrics = \lyricmode {
   tor ap -- pa -- ru -- it. Al -- le -- _ _ _ _ lu -- ia. Al -- le -- _ _ _ _ lu -- ia. Al --
   le -- lu -- ia. Al -- le -- _ _ _ _ lu -- ia. Ho -- di -- e, ho -- di -- e in ter -- ra ca --
   _ _ _ _ _ _ _ _ nunt An -- ge -- li, in ter -- ra ca -- _ _ _ _ _ _ _ _ _ _ nunt An -- ge --
-  li, læ -- tan -- tur Ar -- chan -- ge -- li, læ -- tan -- tur Ar -- chan -- ge -- li, læ --
+  li, lae -- tan -- tur Ar -- chan -- ge -- li, lae -- tan -- tur Ar -- chan -- ge -- li, lae --
   tan -- tur Ar -- chan -- ge -- li, Ar -- chan -- ge -- li; No -- e, No -- e, No -- e, No -- e
   No -- e, No -- e, No -- e, No -- e, No -- e. Ho -- di -- e, ho -- di -- e ex -- sul -- tant
   iu -- sti, ex -- sul -- tant iu -- sti di -- cen -- tes: Glo -- _ _ _ _ _ _ _ _ ri -- a,
@@ -32,8 +32,8 @@ sopIILyrics = \lyricmode {
   ru -- it, ap -- pa -- ru -- it, Sal -- va -- tor ap -- pa -- ru -- it, Al -- le -- _ _ _ _
   lu -- ia. Al -- le -- lu -- ia. Al -- le -- _ _ _ _ lu -- ia. Al -- le -- lu -- ia. Al --
   le -- lu -- ia. Ho -- di -- e, ho -- di -- e in ter -- ra, in ter -- ra, in ter -- ra ca -- _
-  _ _ _ _ _ _ _ nunt An -- ge -- li, in ter -- ra ca -- nunt An -- ge -- li, __ _ _ læ --
-  tan -- tur Ar -- chan -- ge -- li, læ -- tan -- tur Ar -- chan -- ge -- li, Ar -- chan --
+  _ _ _ _ _ _ _ nunt An -- ge -- li, in ter -- ra ca -- nunt An -- ge -- li, __ _ _ lae --
+  tan -- tur Ar -- chan -- ge -- li, lae -- tan -- tur Ar -- chan -- ge -- li, Ar -- chan --
   ge -- li, Ar -- chan -- ge -- li; No -- e, No -- e, No -- e, No -- e, No -- e, No -- e, No -- e
   No -- e Ho -- di -- e, ho -- di -- e ex -- sul -- tant iu -- sti, ex -- sul -- tant iu -- sti
   di -- cen -- tes: Glo -- ri -- a, glo -- _ _ _ _ _ _ _ _ ri -- a in ex -- cel -- sis De -- o,
@@ -51,8 +51,8 @@ altLyrics = \lyricmode {
   ru -- it. Al -- le -- lu -- ia. Al -- le -- lu -- ia. Al -- le -- _ _ _ _ lu -- ia. Al --
   le -- lu -- ia. __ _ _ Al -- le -- _ _ _ _ lu -- ia. Ho -- di -- e, ho -- di -- e in ter -- ra
   ca -- _ _ _ _ _ _ _ _ nunt An -- ge -- li, in ter -- ra ca -- nunt An -- ge -- li, in ter --
-  ra ca -- nunt An -- ge -- li, læ -- tan -- tur Ar -- chan -- ge -- li, læ -- tan -- tur Ar --
-  chan -- ge -- li, læ -- tan -- tur Ar -- chan -- ge -- li, læ -- tan -- tur Ar -- chan --
+  ra ca -- nunt An -- ge -- li, lae -- tan -- tur Ar -- chan -- ge -- li, lae -- tan -- tur Ar --
+  chan -- ge -- li, lae -- tan -- tur Ar -- chan -- ge -- li, lae -- tan -- tur Ar -- chan --
   ge -- li; __ _ _ _ No -- e, No -- e, No -- e, No -- e, No -- e, No -- e. Ho -- di -- e, ho --
   di -- e ex -- sul -- tant iu -- sti, ex -- sul -- tant iu -- sti di -- cen -- tes: Glo --
   ri -- a, glo -- _ _ _ _ _ _ _ _ ri -- a in ex -- cel -- sis De -- _ _ _ o, in ex -- cel --
@@ -70,8 +70,8 @@ tenLyrics = \lyricmode {
   ru -- it. Al -- le -- _ _ _ _ lu -- ia. Al -- le -- _ _ _ _ lu -- ia. Al -- le -- lu -- ia.
   Al -- le -- _ _ _ _ lu -- ia. Al -- le -- lu -- ia. Ho -- di -- e, ho -- di -- e in ter -- ra
   ca -- _ _ _ _ _ _ _ _ nunt An -- ge -- li, in ter -- ra ca -- _ _ _ _ nunt An -- _ _ _ _
-  ge -- li, ca -- _ _ _ _ nunt An -- ge -- li, læ -- tan -- tur Ar -- chan -- ge -- li, læ --
-  tan -- tur Ar -- chan -- ge -- li, læ -- tan -- tur Ar -- chan -- ge -- li; No -- e, No -- e
+  ge -- li, ca -- _ _ _ _ nunt An -- ge -- li, lae -- tan -- tur Ar -- chan -- ge -- li, lae --
+  tan -- tur Ar -- chan -- ge -- li, lae -- tan -- tur Ar -- chan -- ge -- li; No -- e, No -- e
   No -- e, No -- e, No -- e, No -- e. No -- e, No -- e, No -- e Ho -- di -- e, ho -- di -- e ex --
   sul -- tant iu -- sti, ex -- sul -- tant iu -- sti di -- cen -- tes: Glo -- _ _ _ _ _ _ _ _
   ri -- a, glo -- _ _ _ _ _ _ _ _ ri -- a in ex -- cel -- sis De -- o, in ex -- cel -- sis
@@ -86,8 +86,8 @@ basLyrics = \lyricmode {
   Ho -- di -- e, ho -- di -- e Sal -- va -- _ tor ap -- pa -- ru -- it, Sal -- va -- tor ap --
   pa -- ru -- it. Al -- le -- _ _ _ _ lu -- ia. Al -- le -- _ _ _ _ lu -- ia. Al -- le -- _ _ _
   _ lu -- ia. Al -- le -- lu -- ia. Al -- le -- lu -- ia. Ho -- di -- e, ho -- di -- e in ter --
-  ra, in ter -- ra ca -- _ _ _ _ _ _ _ _ nunt An -- ge -- li, læ -- tan -- tur Ar -- chan --
-  ge -- li, læ -- tan -- tur Ar -- chan -- ge -- li, læ -- tan -- tur Ar -- chan -- ge -- li;
+  ra, in ter -- ra ca -- _ _ _ _ _ _ _ _ nunt An -- ge -- li, lae -- tan -- tur Ar -- chan --
+  ge -- li, lae -- tan -- tur Ar -- chan -- ge -- li, lae -- tan -- tur Ar -- chan -- ge -- li;
   No -- e, No -- e, No -- e, No -- e, No -- e, No -- e. No -- e, No -- e Ho -- di -- e, ho -- di --
   e ex -- sul -- tant iu -- sti di -- cen -- tes: Glo -- _ ri -- a, __ _ glo -- _ _ _ _ _ _ _ _
   ri -- a __ _ _ _ _ in ex -- cel -- sis De -- o, in ex -- cel -- sis De -- o, glo -- _ _ _ _ _
