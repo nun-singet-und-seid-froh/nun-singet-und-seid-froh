@@ -7,22 +7,18 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
+    container:
+      image: ghcr.io/nun-singet-und-seid-froh/utils:v0.16.0
+      env:
+        LANG: C.UTF-8
+        LC_ALL: C.UTF-8
+        NSUSF_IN_CONTAINER: "1"
+    defaults:
+      run:
+        shell: bash
 
     steps:
     - uses: actions/checkout@v4
 
-    - name: Pull compile image
-      run: docker pull ghcr.io/nun-singet-und-seid-froh/utils:v0.16.0
-
     - name: Test Build
-      run: |
-        gitcommon="$(cd "$(git rev-parse --git-common-dir)" && pwd)"
-        docker run --rm \
-          -e LANG=C.UTF-8 \
-          -e LC_ALL=C.UTF-8 \
-          -e NSUSF_IN_CONTAINER=1 \
-          -v "$PWD:$PWD" \
-          -v "$gitcommon:$gitcommon" \
-          -w "$PWD" \
-          ghcr.io/nun-singet-und-seid-froh/utils:v0.16.0 \
-          python3 tools/build_site.py --output site
+      run: make site

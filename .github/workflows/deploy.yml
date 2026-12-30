@@ -8,42 +8,31 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
+    container:
+      image: ghcr.io/nun-singet-und-seid-froh/utils:v0.16.0
+      env:
+        LANG: C.UTF-8
+        LC_ALL: C.UTF-8
+        NSUSF_IN_CONTAINER: "1"
+    defaults:
+      run:
+        shell: bash
     steps:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
 
-      - name: Pull compile image
-        run: docker pull ghcr.io/nun-singet-und-seid-froh/utils:v0.16.0
-
       - name: Build website
         run: |
-          gitcommon="$(cd "$(git rev-parse --git-common-dir)" && pwd)"
           if [ "${{ github.event_name }}" = "push" ]; then
-            docker run --rm \
-              -e LANG=C.UTF-8 \
-              -e LC_ALL=C.UTF-8 \
-              -e NSUSF_IN_CONTAINER=1 \
-              -v "$PWD:$PWD" \
-              -v "$gitcommon:$gitcommon" \
-              -w "$PWD" \
-              ghcr.io/nun-singet-und-seid-froh/utils:v0.16.0 \
-              python3 tools/build_site.py \
-                --output site \
-                --changed-from "${{ github.event.before }}" \
-                --manifest deploy-manifest.json
+            python3 tools/build_site.py \
+              --output site \
+              --changed-from "${{ github.event.before }}" \
+              --manifest deploy-manifest.json
           else
-            docker run --rm \
-              -e LANG=C.UTF-8 \
-              -e LC_ALL=C.UTF-8 \
-              -e NSUSF_IN_CONTAINER=1 \
-              -v "$PWD:$PWD" \
-              -v "$gitcommon:$gitcommon" \
-              -w "$PWD" \
-              ghcr.io/nun-singet-und-seid-froh/utils:v0.16.0 \
-              python3 tools/build_site.py \
-                --output site \
-                --manifest deploy-manifest.json
+            python3 tools/build_site.py \
+              --output site \
+              --manifest deploy-manifest.json
           fi
 
       - name: Upload website artifact
