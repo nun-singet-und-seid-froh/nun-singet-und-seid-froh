@@ -5,7 +5,7 @@
 %               please contact us at mail@nun-singet-und-seid-froh.info                 %
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
-% based on templates/SSATB/SSATB/mensural/score.ly
+% based on templates/SATTB/SATTB/mensural/score.ly
 
 % local information (for this particular piece)
 \include "meta.ily"             % metadata for this piece
@@ -29,30 +29,18 @@
         \set Staff.instrumentName = \markup{
           \center-column {
             { \smallCaps { "Cantus" } }
-            { \teeny "Sopran I" }
+            { \teeny "Sopran" }
           }
         }
-        \new Voice = "sopI" { \incipit \sopIIncipit \global \sopIVoice }
+        \new Voice = "sop" { \incipit \sopIncipit \global \sopVoice }
       >>
-      \new Lyrics \lyricsto "sopI" { \sopILyrics }
+      \new Lyrics \lyricsto "sop" { \sopLyrics }
 
       \new Staff \with { \consists "Ambitus_engraver" }
       <<
         \set Staff.instrumentName = \markup{
           \center-column {
             { \smallCaps { "Quintus" } }
-            { \teeny "Sopran II" }
-          }
-        }
-        \new Voice = "sopII" { \incipit \sopIIIncipit \global \sopIIVoice }
-      >>
-      \new Lyrics \lyricsto "sopII" { \sopIILyrics }
-
-      \new Staff \with { \consists "Ambitus_engraver" }
-      <<
-        \set Staff.instrumentName = \markup{
-          \center-column {
-            { \smallCaps { "Altus" } }
             { \teeny "Alt" }
           }
         }
@@ -64,13 +52,25 @@
       <<
         \set Staff.instrumentName = \markup{
           \center-column {
-            { \smallCaps { "Tenor" } }
-            { \teeny "Tenor" }
+            { \smallCaps { "Altus" } }
+            { \teeny "Tenor I" }
           }
         }
-        \new Voice = "ten" { \incipit \tenIncipit \clef "G_8" \global \tenVoice }
+        \new Voice = "tenI" { \incipit \tenIIncipit \clef "G_8" \global \tenIVoice }
       >>
-      \new Lyrics \lyricsto "ten" { \tenLyrics }
+      \new Lyrics \lyricsto "tenI" { \tenILyrics }
+
+      \new Staff \with { \consists "Ambitus_engraver" }
+      <<
+        \set Staff.instrumentName = \markup{
+          \center-column {
+            { \smallCaps { "Tenor" } }
+            { \teeny "Tenor II" }
+          }
+        }
+        \new Voice = "tenII" { \incipit \tenIIIncipit \clef "G_8" \global \tenIIVoice }
+      >>
+      \new Lyrics \lyricsto "tenII" { \tenIILyrics }
 
       \new Staff \with { \consists "Ambitus_engraver" }
       <<
@@ -92,10 +92,10 @@
     \unfoldRepeats
     \new Staff <<
       \commonVoice
-      \new Voice = "sopI" { \global \sopIVoice }
-      \new Voice = "sopII" { \global \sopIIVoice }
+      \new Voice = "sop" { \global \sopVoice }
       \new Voice = "alt" { \global \altVoice }
-      \new Voice = "ten" { \global \tenVoice }
+      \new Voice = "tenI" { \global \tenIVoice }
+      \new Voice = "tenII" { \global \tenIIVoice }
       \new Voice = "bas" { \global \basVoice }
     >>
     \stafftovoice
@@ -103,33 +103,17 @@
 
 } %end of book
 
-% sopran1
+% sopran
 \book {
-  \bookOutputSuffix "sopran1"
+  \bookOutputSuffix "sopran"
   \score {
     \unfoldRepeats
     \new Staff <<
       \backgroundVoice
-      \new Voice = "sopI" { \highlightedVoice  \global \sopIVoice }
-      \new Voice = "sopII" { \global \sopIIVoice }
+      \new Voice = "sop" { \highlightedVoice  \global \sopVoice }
       \new Voice = "alt" { \global \altVoice }
-      \new Voice = "ten" { \global \tenVoice }
-      \new Voice = "bas" { \global \basVoice }
-    >>
-    \stafftovoice
-  }
-}
-% sopran2
-\book {
-  \bookOutputSuffix "sopran2"
-  \score {
-    \unfoldRepeats
-    \new Staff <<
-      \backgroundVoice
-      \new Voice = "sopI" { \global \sopIVoice }
-      \new Voice = "sopII" { \highlightedVoice  \global \sopIIVoice }
-      \new Voice = "alt" { \global \altVoice }
-      \new Voice = "ten" { \global \tenVoice }
+      \new Voice = "tenI" { \global \tenIVoice }
+      \new Voice = "tenII" { \global \tenIIVoice }
       \new Voice = "bas" { \global \basVoice }
     >>
     \stafftovoice
@@ -142,26 +126,42 @@
     \unfoldRepeats
     \new Staff <<
       \backgroundVoice
-      \new Voice = "sopI" { \global \sopIVoice }
-      \new Voice = "sopII" { \global \sopIIVoice }
+      \new Voice = "sop" { \global \sopVoice }
       \new Voice = "alt" { \highlightedVoice  \global \altVoice }
-      \new Voice = "ten" { \global \tenVoice }
+      \new Voice = "tenI" { \global \tenIVoice }
+      \new Voice = "tenII" { \global \tenIIVoice }
       \new Voice = "bas" { \global \basVoice }
     >>
     \stafftovoice
   }
 }
-% tenor
+% tenor I
 \book {
-  \bookOutputSuffix "tenor"
+  \bookOutputSuffix "tenorI"
   \score {
     \unfoldRepeats
     \new Staff <<
       \backgroundVoice
-      \new Voice = "sopI" { \global \sopIVoice }
-      \new Voice = "sopII" { \global \sopIIVoice }
+      \new Voice = "sop" { \global \sopVoice }
       \new Voice = "alt" { \global \altVoice }
-      \new Voice = "ten" { \highlightedVoice  \global \tenVoice }
+      \new Voice = "tenI" { \highlightedVoice  \global \tenIVoice }
+      \new Voice = "tenII" { \global \tenIIVoice }
+      \new Voice = "bas" { \global \basVoice }
+    >>
+    \stafftovoice
+  }
+}
+% tenor II
+\book {
+  \bookOutputSuffix "tenorII"
+  \score {
+    \unfoldRepeats
+    \new Staff <<
+      \backgroundVoice
+      \new Voice = "sop" { \global \sopVoice }
+      \new Voice = "alt" { \global \altVoice }
+      \new Voice = "tenI" { \global \tenIVoice }
+      \new Voice = "tenII" { \highlightedVoice  \global \tenIIVoice }
       \new Voice = "bas" { \global \basVoice }
     >>
     \stafftovoice
@@ -174,10 +174,10 @@
     \unfoldRepeats
     \new Staff <<
       \backgroundVoice
-      \new Voice = "sopI" { \global \sopIVoice }
-      \new Voice = "sopII" { \global \sopIIVoice }
+      \new Voice = "sop" { \global \sopVoice }
       \new Voice = "alt" { \global \altVoice }
-      \new Voice = "ten" { \global \tenVoice }
+      \new Voice = "tenI" { \global \tenIVoice }
+      \new Voice = "tenII" { \global \tenIIVoice }
       \new Voice = "bas" { \highlightedVoice  \global \basVoice }
     >>
     \stafftovoice

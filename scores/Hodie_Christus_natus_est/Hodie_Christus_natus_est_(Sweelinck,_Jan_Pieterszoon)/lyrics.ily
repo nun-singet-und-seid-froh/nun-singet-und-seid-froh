@@ -7,7 +7,7 @@
 
 % based on templates/SSATB/SSATB/mensural/lyrics.ily
 
-sopILyrics = \lyricmode {
+sopLyrics = \lyricmode {
   Ho -- di -- e, ho -- di -- e Chri -- stus na -- tus est; No -- e, No -- e,
   No -- e No -- e, No -- e, No -- e. Ho -- di -- e, ho -- di -- e Sal --
   va -- tor ap -- pa -- ru -- it, Sal -- va -- tor ap -- pa -- ru -- it,
@@ -28,7 +28,7 @@ sopILyrics = \lyricmode {
   e, No -- e, No -- e, No -- e.
 }
 
-sopIILyrics = \lyricmode {
+altLyrics = \lyricmode {
   Ho -- di -- e, ho -- di -- e Chri -- stus na -- tus est; No -- e No -- e,
   No -- e No -- e, No -- e, No -- e. Ho -- di -- e, ho -- di -- e Sal --
   va -- tor ap -- pa -- ru -- it, Sal -- va -- tor ap -- pa -- ru -- it,
@@ -50,7 +50,7 @@ sopIILyrics = \lyricmode {
   No -- e, No -- e.
 }
 
-altLyrics = \lyricmode {
+tenILyrics = \lyricmode {
   Ho -- di -- e, ho -- di -- e Chri -- stus na -- tus est; No -- e No -- e
   No -- e, No -- e, No -- e, No -- e. Ho -- di -- e, ho -- di -- e Sal --
   va -- tor ap -- pa -- ru -- it, Sal -- va -- tor ap -- pa -- ru -- it,
@@ -72,7 +72,7 @@ altLyrics = \lyricmode {
   No -- e, No -- e, No -- e, No -- e, No -- e, No -- e.
 }
 
-tenLyrics = \lyricmode {
+tenIILyrics = \lyricmode {
   Ho -- di -- e, ho -- di -- e Chri -- stus na -- tus est, na -- tus est;
   No -- e No -- e, No -- e, No -- e Ho -- di -- e, ho -- di -- e Sal --
   va -- tor ap -- pa -- ru -- it, Sal -- va -- tor ap -- pa -- ru -- it,

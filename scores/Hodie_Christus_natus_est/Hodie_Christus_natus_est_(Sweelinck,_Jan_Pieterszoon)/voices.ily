@@ -13,28 +13,28 @@ global = \transpose c g, {
   \autoBeamOff
 }
 
-sopIIncipit = {
+sopIncipit = {
   \clef "mensural-g"
   \key c \major
   \time 3/2
   \relative c'' { r\breve c2. }
 }
 
-sopIIIncipit = {
+altIncipit = {
   \clef "mensural-g"
   \key c \major
   \time 3/2
   \relative c'' { r\breve g2. }
 }
 
-altIncipit = {
+tenIIncipit = {
   \clef "mensural-c2"
   \key c \major
   \time 3/2
   \relative c' { r\breve e2. }
 }
 
-tenIncipit = {
+tenIIIncipit = {
   \clef "mensural-c3"
   \key c \major
   \time 3/2
@@ -48,18 +48,18 @@ basIncipit = {
   \relative c' { r\breve c2. }
 }
 
-sopIArt = { }
-
-sopIIArt = { }
+sopArt = { }
 
 altArt = { }
 
-tenArt = { }
+tenIArt = { }
+
+tenIIArt = { }
 
 basArt = { }
 
-sopIVoice = \transpose c g, <<
-  \sopIArt
+sopVoice = \transpose c g, <<
+  \sopArt
   \relative c''
   {
     %{01%} R1. |
@@ -145,8 +145,8 @@ sopIVoice = \transpose c g, <<
   }
 >>
 
-sopIIVoice = \transpose c g, <<
-  \sopIIArt
+altVoice = \transpose c g, <<
+  \altArt
   \relative c''
   {
     %{01%} R1. |
@@ -232,8 +232,8 @@ sopIIVoice = \transpose c g, <<
   }
 >>
 
-altVoice = \transpose c g, <<
-  \altArt
+tenIVoice = \transpose c g, <<
+  \tenIArt
   \relative c'
   {
     %{01%} R1. |
@@ -319,8 +319,8 @@ altVoice = \transpose c g, <<
   }
 >>
 
-tenVoice = \transpose c g, <<
-  \tenArt
+tenIIVoice = \transpose c g, <<
+  \tenIIArt
   \relative c'
   {
     %{01%} c2. d4 e2 |
