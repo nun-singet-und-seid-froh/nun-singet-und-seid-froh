@@ -18,6 +18,9 @@ jobs:
       run:
         shell: bash
     steps:
+      - name: Install CA certificates
+        run: apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends ca-certificates
+
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
