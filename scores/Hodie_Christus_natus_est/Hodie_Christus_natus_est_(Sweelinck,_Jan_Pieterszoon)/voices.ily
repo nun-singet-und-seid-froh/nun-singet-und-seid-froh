@@ -48,15 +48,99 @@ basIncipit = {
   \relative c' { r\breve c2. }
 }
 
-sopArt = { }
+% articulation, dynamics, fermata and breathing marks
+commonArt = {
+  %{01%} s1. |
+  %{02%} s1. |
+  %{03%} s1. |
+  %{04%} s1. |
+  %{05%} \time 4/2 s\breve |
+  %{06%} s\breve |
+  %{07%} s\breve |
+  %{08%} s\breve |
+  %{09%} s\breve |
+  %{10%} \time 3/2 s1. |
+  %{11%} s1. |
+  %{12%} s1. |
+  %{13%} s1. |
+  %{14%} \time 4/2 s\breve |
+  %{15%} s\breve |
+  %{16%} s\breve |
+  %{17%} s\breve |
+  %{18%} s\breve |
+  %{19%} s\breve |
+  %{20%} s\breve |
+  %{21%} s\breve |
+  %{22%} s\breve |
+  %{23%} \time 3/2 s1. |
+  %{24%} s1. |
+  %{25%} s1. |
+  %{26%} s1. |
+  %{27%} \time 4/2 s\breve |
+  %{28%} s\breve |
+  %{29%} s\breve |
+  %{30%} s\breve |
+  %{31%} s\breve |
+  %{32%} \time 3/2 s1. |
+  %{33%} s1. |
+  %{34%} s1. |
+  %{35%} s1. |
+  %{36%} s1. |
+  %{37%} s1. |
+  %{38%} s1. |
+  %{39%} s1. |
+  %{40%} s1. |
+  %{41%} s1. |
+  %{42%} s1. |
+  %{43%} s1. |
+  %{44%} s1. |
+  %{45%} \time 4/2 s\breve |
+  %{46%} s\breve |
+  %{47%} \time 2/2 s1 |
+  %{48%} \time 3/2 s1. |
+  %{49%} s1. |
+  %{50%} s1. |
+  %{51%} s1. |
+  %{52%} s1. |
+  %{53%} s1. |
+  %{54%} s1. |
+  %{55%} \time 4/2 s\breve |
+  %{56%} s\breve |
+  %{57%} s\breve |
+  %{58%} s\breve |
+  %{59%} s\breve |
+  %{60%} s\breve |
+  %{61%} s\breve |
+  %{62%} s\breve |
+  %{63%} s\breve |
+  %{64%} s\breve |
+  %{65%} s\breve |
+  %{66%} s\breve |
+  %{67%} s\breve |
+  %{68%} s\breve |
+  %{69%} s\breve |
+  %{70%} s\breve |
+  %{71%} s\breve |
+  %{72%} s\breve |
+  %{73%} s\breve |
+  %{74%} s\breve |
+  %{75%} s\breve |
+  %{76%} s\breve |
+  %{77%} s\breve |
+  %{78%} \time 3/2 s1. |
+  %{79%} s1. |
+  %{80%} \time 4/2 s\breve \once \undo \hide Staff.BarLine \bar "|." |
+}
 
-altArt = { }
+sopArt = \commonArt
 
-tenIArt = { }
+altArt = \commonArt
 
-tenIIArt = { }
+tenIArt = \commonArt
 
-basArt = { }
+tenIIArt = \commonArt
+
+basArt = \commonArt
 
 sopVoice = \transpose c g, <<
   \sopArt
@@ -141,7 +225,7 @@ sopVoice = \transpose c g, <<
     %{77%} c2 r4 g' g e g e |
     %{78%} \time 3/2 s1*0 c2 r4 g' a f |
     %{79%} g e c2 r4 f |
-    %{80%} \time 4/2 e\longa*1/2 \bar "|."
+    %{80%} \time 4/2 e\longa*1/2
   }
 >>
 
@@ -228,7 +312,7 @@ altVoice = \transpose c g, <<
     %{77%} c c c b c2 r4 g' |
     %{78%} \time 3/2 s1*0 a4 f g e c2 |
     %{79%} r4 g' a f f c |
-    %{80%} \time 4/2 c\longa*1/2 \bar "|."
+    %{80%} \time 4/2 c\longa*1/2
   }
 >>
 
@@ -315,7 +399,7 @@ tenIVoice = \transpose c g, <<
     %{77%} e4 g a g e2 r4 c' |
     %{78%} \time 3/2 s1*0 c4 a c c c a |
     %{79%} c4 c a2 a |
-    %{80%} \time 4/2 g\longa*1/2 \bar "|."
+    %{80%} \time 4/2 g\longa*1/2
   }
 >>
 
@@ -402,7 +486,7 @@ tenIIVoice = \transpose c g, <<
     %{77%} g e f d c2 r4 c |
     %{78%} \time 3/2 s1*0 f2 e f |
     %{79%} c2 c1 ~ |
-    %{80%} \time 4/2 c\longa*1/2 \bar "|."
+    %{80%} \time 4/2 c\longa*1/2
   }
 >>
 
@@ -489,6 +573,6 @@ basVoice = \transpose c g, <<
     %{77%} c c, f g c,1 |
     %{78%} \time 3/2 s1*0 r2 c f |
     %{79%} e2 f f |
-    %{80%} \time 4/2 c\longa*1/2 \bar "|."
+    %{80%} \time 4/2 c\longa*1/2
   }
 >>
