@@ -389,7 +389,7 @@ tenVoice = \transpose c g, <<
     %{64%} g1 d'4( c b c |
     %{65%} d c b a g2) g |
     %{66%} g1 r1 |
-    %{67%} e'4 f g e e2 c |
+    %{67%} e'4 f g f e2 c |
     %{68%} e4 f g f e2 c |
     %{69%} r2 r4 e c d e2 |
     %{70%} r2 r4 g g e f d |
@@ -475,7 +475,7 @@ basVoice = \transpose c g, <<
     %{63%} r2 d2.( c4 b c |
     %{64%} d4 c b a g2) g |
     %{65%} g1 g4( f e f |
-    %{66%} g f e d c2~ c) |
+    %{66%} g f e d c2) c |
     %{67%} c1 c'4 d e d |
     %{68%} c2 g c4 d e f |
     %{69%} g2 g r2 r4 c, |

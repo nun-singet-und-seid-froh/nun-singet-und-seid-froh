@@ -34,7 +34,7 @@
         }
         \new Voice = "sopI" { \incipit \sopIIncipit \global \sopIVoice }
       >>
-      \new Lyrics \lyricsto "sopI" { \set ignoreMelismata = ##t \sopILyrics }
+      \new Lyrics \lyricsto "sopI" { \sopILyrics }
 
       \new Staff \with { \consists "Ambitus_engraver" }
       <<
@@ -46,7 +46,7 @@
         }
         \new Voice = "sopII" { \incipit \sopIIIncipit \global \sopIIVoice }
       >>
-      \new Lyrics \lyricsto "sopII" { \set ignoreMelismata = ##t \sopIILyrics }
+      \new Lyrics \lyricsto "sopII" { \sopIILyrics }
 
       \new Staff \with { \consists "Ambitus_engraver" }
       <<
@@ -58,7 +58,7 @@
         }
         \new Voice = "alt" { \incipit \altIncipit \global \altVoice }
       >>
-      \new Lyrics \lyricsto "alt" { \set ignoreMelismata = ##t \altLyrics }
+      \new Lyrics \lyricsto "alt" { \altLyrics }
 
       \new Staff \with { \consists "Ambitus_engraver" }
       <<
@@ -70,7 +70,7 @@
         }
         \new Voice = "ten" { \incipit \tenIncipit \clef "G_8" \global \tenVoice }
       >>
-      \new Lyrics \lyricsto "ten" { \set ignoreMelismata = ##t \tenLyrics }
+      \new Lyrics \lyricsto "ten" { \tenLyrics }
 
       \new Staff \with { \consists "Ambitus_engraver" }
       <<
@@ -82,7 +82,7 @@
         }
         \new Voice = "bas" { \incipit \basIncipit \clef bass \global \basVoice }
       >>
-      \new Lyrics \lyricsto "bas" { \set ignoreMelismata = ##t \basLyrics }
+      \new Lyrics \lyricsto "bas" { \basLyrics }
     >>
   } %end of score (PDF)
 
