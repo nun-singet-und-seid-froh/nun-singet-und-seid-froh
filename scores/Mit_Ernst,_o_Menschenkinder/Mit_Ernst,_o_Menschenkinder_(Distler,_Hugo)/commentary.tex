@@ -1,0 +1,84 @@
+\documentclass[a4paper]{book}
+
+\usepackage[margin=1.5cm]{geometry}
+\setlength{\parindent}{0cm}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+
+\usepackage{polyglossia}
+  \setmainlanguage{german}
+
+\usepackage{fontspec}
+  \setmainfont{EB Garamond}
+
+\usepackage[german=guillemets]{csquotes}
+\usepackage[hidelinks]{hyperref}
+
+\usepackage{multicol}
+  \setlength{\columnsep}{1cm}
+
+% format section, subsection and subsubsection headings
+\newcounter{mysubsection}[section]
+\newcounter{mysubsubsection}[mysubsection]
+
+\usepackage{titlesec}
+  \titleformat{\section}{\Huge\scshape\filcenter}{}{1em}{}
+  \titleformat{\subsection}{\Large\scshape\filcenter}{\stepcounter{mysubsection} \themysubsection
+}{1em}{}
+  \titleformat{\subsubsection}{\large\filcenter}{\stepcounter{mysubsubsection}\themysubsection . \themysubsubsection}{1em}{}
+
+\pagenumbering{roman}
+
+% provide number of last page to be used by fancyhdr
+\usepackage{zref-abspage,zref-lastpage}
+\makeatletter
+\newcommand*{\iffancylastpage}{%
+    \ifnum\zref@extractdefault{LastPage}{abspage}{-1}%
+        =\numexpr\value{abspage}+1\relax
+      \expandafter\@firstoftwo
+    \else
+      \expandafter\@secondoftwo
+    \fi
+  }
+\makeatother
+\usepackage{fancyhdr}
+  \pagestyle{fancy}
+  \fancyhf{} % clear header and footer
+  \renewcommand{\headrulewidth}{0pt}  % remove headrule
+  \fancyhead[LO, RE]{\thepage}  % book-like pagenumbering in header
+
+  \fancyfoot[R]{  % Version on last page
+    \iffancylastpage{Version 0.0.0}{}%
+  }
+
+\begin{document}
+
+\section{Editorische Anmerkungen}
+\begin{multicols}{2}
+\raggedright
+
+\subsection{Quelle}
+
+Der vorliegenden Ausgabe liegt zugrunde der Druck der Erstausgabe
+von Distlers \emph{Der Jahrkreis}, Opus~5.\footnote{Hugo Distler: \emph{Der
+  Jahrkreis. Eine Sammlung von 52 zwei- und dreistimmigen
+  geistlichen Chormusiken zum Gebrauch in Kirchen-, Schul- und
+  Laienchören.} Opus~5. Bärenreiter-Ausgabe 676.
+  Bärenreiter-Verlag, Kassel 1933, S.~8--9.}, aus dem Digitalisat, das auf IMSLP
+  vorliegt.\footnote{\url{https://imslp.eu/files/imglnks/euimg/e/e3/IMSLP605816-PMLP518834-Hugo_Distler_Der_Jahrkreis_op._5_Erstausgabe.pdf}}
+
+\subsection{Taktnummerierung}
+
+Die Quelle enthält keine Taktzahlen. Die Taktzahlen der vorliegenden Ausgabe
+  wurden im Sinne der Nutzbarkeit ergänzt.
+
+\subsection{Kleine Noten in der Männerstimme}
+
+In der Männerstimme setzt die Quelle in den Takten 8, 16 und 25 neben dem großen
+  tiefen G jeweils eine in Klammern gesetzte Note eine Oktave höher, die hier
+  als kleine Noten widergegeben werden. Diese kleinen Noten sind optional. Die
+  großen Noten geben die Hauptlesart; die kleinen Noten dürfen an ihrer Stelle
+  gesungen werden.
+\end{multicols}
+
+\end{document}
