@@ -1,0 +1,45 @@
+latin: uppercase
+grammar: tiny
+german: sans italics
+english: sans
+
+Hodie	Christus	natus	est#
+HODIE	Nom. Sgl. CHRISTUS	Part. Perf. NASCI	3. Pers. Sgl. Ind. Präs. ESSE
+Heute	Christus	geboren	ist
+Today	Christ	born	is
+
+Noe#
+NOE
+Noël
+Noël
+
+Hodie	Salvator	apparuit#
+HODIE	Nom. Sgl. SALVATOR	3. Pers. Sgl. Akt. Ind. Perf. APPARERE
+Heute	der Heiland	ist erschienen.
+Today	the Saviour	has appeared.
+
+Alleluia.#
+ALLELUIA
+Halleluja
+Alleluia
+
+Hodie	in	terra	canunt	angeli,#
+HODIE	IN	Abl. Sgl. TERRA	3. Pers. Pl. Akt. Ind. Präs. CANERE	Nom. Pl. ANGELUS
+Heute	auf	Erden	singen	die Engel,
+Today	on	earth	sing	the angels,
+
+laetantur	archangeli#
+3. Pers. Pl. Ind. Präs. LAETARI	Nom. Pl. ARCHANGELUS
+es freuen sich	die Erzengel
+rejoice	the archangels
+
+Hodie	exsultant	iusti	dicentes:#
+HODIE	3. Pers. Pl. Akt. Ind. Präs. EXSULTARE	Nom. Pl. JUSTUS	Nom. Pl. Part. Präs. Akt. DICERE
+Heute	jubeln	die Gerechten	sprechend
+Today	exult	the righteous	saying
+
+Gloria	in	excelsis	Deo#
+Nom. Sgl. GLORIA	IN	Abl. Pl. EXCELSUS	Dat. Sgl. DEUS
+Ehre	in	den Höhen	Gott
+Glory	in	the highest	to God
+
