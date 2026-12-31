@@ -9,7 +9,7 @@ jobs:
   build:
     runs-on: ubuntu-latest
     container:
-      image: ghcr.io/nun-singet-und-seid-froh/utils:v0.16.0
+      image: ghcr.io/nun-singet-und-seid-froh/utils:v0.17.0
       env:
         LANG: C.UTF-8
         LC_ALL: C.UTF-8
