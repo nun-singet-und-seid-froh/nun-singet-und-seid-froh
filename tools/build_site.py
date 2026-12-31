@@ -340,7 +340,13 @@ def plan_deployment(pieces: list[Piece], changed_from: str | None) -> DeployPlan
     )
 
 
+def in_container() -> bool:
+    return os.environ.get("NSUSF_IN_CONTAINER") == "1"
+
+
 def require_docker() -> None:
+    if in_container():
+        return
     if shutil.which("docker") is None:
         raise SystemExit("Docker is required to compile the published edition")
     result = subprocess.run(
@@ -356,12 +362,10 @@ def require_docker() -> None:
 def compile_piece(piece: Piece) -> None:
     print(f"Compiling {piece.number}: {piece.stem}", flush=True)
     # The piece Makefiles use $(PWD) for the output name and Docker workdir.
-    # Empty host-tool variables make those Makefiles use the edition images.
     env = os.environ.copy()
     env["PWD"] = str(piece.directory.resolve())
-    docker_make = ["make", "LILYHOST=", "XELAHOST=", "GSHOST="]
     subprocess.run(["make", "clean"], cwd=piece.directory, env=env, check=True)
-    subprocess.run(docker_make, cwd=piece.directory, env=env, check=True)
+    subprocess.run(["make"], cwd=piece.directory, env=env, check=True)
 
 
 def expected_files(piece: Piece) -> list[str]:

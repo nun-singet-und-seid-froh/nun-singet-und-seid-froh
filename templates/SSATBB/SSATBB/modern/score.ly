@@ -8,13 +8,14 @@
 % based ontemplates/SSATTB/SSATBB/modern/score.ly
 
 % local information (for this particular piece)
+\version "2.24.3"
+
 \include "meta.ily"             % metadata for this piece
 \include "voices.ily"           % the tunes, dynamic and articulation marks
 \include "lyrics.ily"            % the lyrics within the staves
 \include "output.ily"           % the paper and midi settings for this piece
 
 % global information (identical for all pieces)
-\include "../../../include/version.ily"   % the lilypond version
 \include "../../../include/paper.ily"      % the layout information
 \include "../../../include/sound.ily"      % variable declarations for midi
 

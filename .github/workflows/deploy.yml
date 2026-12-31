@@ -8,20 +8,23 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
+    container:
+      image: ghcr.io/nun-singet-und-seid-froh/utils:v0.17.0
+      env:
+        LANG: C.UTF-8
+        LC_ALL: C.UTF-8
+        NSUSF_IN_CONTAINER: "1"
+    defaults:
+      run:
+        shell: bash
     steps:
+      - name: Install CA certificates
+        run: apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends ca-certificates
+
       - uses: actions/checkout@v7
         with:
           fetch-depth: 0
           lfs: true
-
-      - name: Install zip and Poppler
-        run: sudo apt-get update && sudo apt-get install -y zip poppler-utils
-
-      - name: Pull compile images
-        run: |
-          docker pull ghcr.io/nun-singet-und-seid-froh/lilypond:v0.10.0
-          docker pull ghcr.io/nun-singet-und-seid-froh/xelatex:v0.10.0
-          docker pull docker.io/minidocks/ghostscript:latest
 
       - name: Build website
         run: |
