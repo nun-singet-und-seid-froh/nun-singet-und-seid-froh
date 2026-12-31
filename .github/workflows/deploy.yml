@@ -21,9 +21,10 @@ jobs:
       - name: Install CA certificates
         run: apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends ca-certificates
 
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0
+          lfs: true
 
       - name: Build website
         run: |
