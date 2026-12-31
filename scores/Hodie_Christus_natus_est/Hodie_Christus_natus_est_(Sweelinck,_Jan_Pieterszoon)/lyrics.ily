@@ -15,8 +15,8 @@ sopLyrics = \lyricmode {
   it. Al -- le -- lu -- ia. Al -- le -- lu -- ia. Al -- le -- lu -- ia.
   Al -- le -- lu -- ia. Ho -- di -- e, ho -- di -- e in ter -- ra ca -- nunt
   An -- ge -- li, in ter -- ra ca -- nunt An -- ge -- li, lae -- tan -- tur
-  Ar -- chan -- ge -- li, lae -- tan -- tur Ar -- chan -- ge -- li, lae --
-  tan -- tur Ar -- chan -- ge -- li, Ar -- chan -- ge -- li; No -- e, No --
+  Arch -- an -- ge -- li, lae -- tan -- tur Arch -- an -- ge -- li, lae --
+  tan -- tur Arch -- an -- ge -- li, Arch -- an -- ge -- li; No -- e, No --
   e, No -- e, No -- e No -- e, No -- e, No -- e, No -- e, No -- e. Ho --
   di -- e, ho -- di -- e ex -- sul -- tant iu -- sti, ex -- sul -- tant
   iu -- sti di -- cen -- tes: Glo -- ri -- a, glo -- ri -- a in ex -- cel --
@@ -37,8 +37,8 @@ altLyrics = \lyricmode {
   Al -- le -- lu -- ia. Al -- le -- lu -- ia. Al -- le -- lu -- ia. Ho --
   di -- e, ho -- di -- e in ter -- ra, in ter -- ra, in ter -- ra ca -- nunt
   An -- ge -- li, in ter -- ra ca -- nunt An -- ge -- li, lae -- tan -- tur
-  Ar -- chan -- ge -- li, lae -- tan -- tur Ar -- chan -- ge -- li, Ar --
-  chan -- ge -- li, Ar -- chan -- ge -- li; No -- e, No -- e, No -- e, No --
+  Arch -- an -- ge -- li, lae -- tan -- tur Arch -- an -- ge -- li, Ar --
+  chan -- ge -- li, Arch -- an -- ge -- li; No -- e, No -- e, No -- e, No --
   e, No -- e, No -- e, No -- e No -- e Ho -- di -- e, ho -- di -- e ex --
   sul -- tant iu -- sti, ex -- sul -- tant iu -- sti di -- cen -- tes:
   Glo -- ri -- a, glo -- ri -- a in ex -- cel -- sis De -- o, in ex --
@@ -58,9 +58,9 @@ tenILyrics = \lyricmode {
   lu -- ia. Al -- le -- lu -- ia. Al -- le -- lu -- ia. Al -- le -- lu --
   ia. Ho -- di -- e, ho -- di -- e in ter -- ra ca -- nunt An -- ge -- li,
   in ter -- ra ca -- nunt An -- ge -- li, in ter -- ra ca -- nunt An --
-  ge -- li, lae -- tan -- tur Ar -- chan -- ge -- li, lae -- tan -- tur
-  Ar -- chan -- ge -- li, lae -- tan -- tur Ar -- chan -- ge -- li, lae --
-  tan -- tur Ar -- chan -- ge -- li; No -- e, No -- e, No -- e, No -- e,
+  ge -- li, lae -- tan -- tur Arch -- an -- ge -- li, lae -- tan -- tur
+  Arch -- an -- ge -- li, lae -- tan -- tur Arch -- an -- ge -- li, lae --
+  tan -- tur Arch -- an -- ge -- li; No -- e, No -- e, No -- e, No -- e,
   No -- e, No -- e. Ho -- di -- e, ho -- di -- e ex -- sul -- tant iu --
   sti, ex -- sul -- tant iu -- sti di -- cen -- tes: Glo -- ri -- a, glo --
   ri -- a in ex -- cel -- sis De -- o, in ex -- cel -- sis De -- o, in ex --
@@ -80,8 +80,8 @@ tenIILyrics = \lyricmode {
   lu -- ia. Al -- le -- lu -- ia. Al -- le -- lu -- ia. Al -- le -- lu --
   ia. Al -- le -- lu -- ia. Ho -- di -- e, ho -- di -- e in ter -- ra ca --
   nunt An -- ge -- li, in ter -- ra ca -- nunt An -- ge -- li, ca -- nunt
-  An -- ge -- li, lae -- tan -- tur Ar -- chan -- ge -- li, lae -- tan --
-  tur Ar -- chan -- ge -- li, lae -- tan -- tur Ar -- chan -- ge -- li;
+  An -- ge -- li, lae -- tan -- tur Arch -- an -- ge -- li, lae -- tan --
+  tur Arch -- an -- ge -- li, lae -- tan -- tur Arch -- an -- ge -- li;
   No -- e, No -- e No -- e, No -- e, No -- e, No -- e. No -- e, No -- e,
   No -- e Ho -- di -- e, ho -- di -- e ex -- sul -- tant iu -- sti, ex --
   sul -- tant iu -- sti di -- cen -- tes: Glo -- ri -- a, glo -- ri -- a in
@@ -99,8 +99,8 @@ basLyrics = \lyricmode {
   ru -- it, Sal -- va -- tor ap -- pa -- ru -- it. Al -- le -- lu -- ia.
   Al -- le -- lu -- ia. Al -- le -- lu -- ia. Al -- le -- lu -- ia. Al --
   le -- lu -- ia. Ho -- di -- e, ho -- di -- e in ter -- ra, in ter -- ra
-  ca -- nunt An -- ge -- li, lae -- tan -- tur Ar -- chan -- ge -- li,
-  lae -- tan -- tur Ar -- chan -- ge -- li, lae -- tan -- tur Ar -- chan --
+  ca -- nunt An -- ge -- li, lae -- tan -- tur Arch -- an -- ge -- li,
+  lae -- tan -- tur Arch -- an -- ge -- li, lae -- tan -- tur Arch -- an --
   ge -- li; No -- e, No -- e, No -- e, No -- e, No -- e, No -- e. No -- e,
   No -- e Ho -- di -- e, ho -- di -- e ex -- sul -- tant iu -- sti di --
   cen -- tes: Glo -- ri -- a, glo -- ri -- a in ex -- cel -- sis De -- o, in
